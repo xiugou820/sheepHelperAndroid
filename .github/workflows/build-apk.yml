@@ -1,4 +1,4 @@
-name: Build SheepHelper APK
+name: Build SheepHelper 2.0.1 APK
 
 on:
   workflow_dispatch:
@@ -14,32 +14,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract Android project
-        run: |
-          unzip -o SheepHelperAndroid_checked_source.zip -x '.github/*' -d .
+      - name: Extract V2.0.1 Android project
+        run: unzip -o SheepHelper2_V2.0.1_Source.zip -x '.github/*' -d .
 
-      - name: Set up Java
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          cmdline-tools-version: 11076708
+        uses: android-actions/setup-android@v3
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build debug APK
         run: gradle :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: sheep-helper-debug-apk
+          name: sheep-helper-2.0.1-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
